@@ -1,52 +1,62 @@
 import type { Insight } from "~/types/insights.type";
+import { v7 as uuid } from "uuid";
 
 export const useInsights = () => {
-  const insights = ref<Insight[]>([
-    {
-      id: 1,
-      title: "Monogatari Watch Order",
-      description:
-        "Reminder: Watch Kizumonogatari movies after Bakemonogatari but before Nisemonogatari for the best chronological flow.",
-      type: "note",
-      createdAt: Date.now().toString(),
-    },
+  const insights = useState<Insight[]>("insights", () => []);
 
-    {
-      id: 2,
-      title: "Ghibli Background Art Study",
-      description:
-        "https://www.ghibli.jp/works/chihiro/#gbp - Reference for watercolor textures and environmental storytelling.",
-      type: "link",
-      createdAt: (Date.now() + 86400000).toString(),
-    },
+  const recentlyDeleted = useState<Insight | null>(
+    "recentlyDeleted",
+    () => null
+  );
 
-    {
-      id: 3,
-      title: "Cyberpunk Ronin Concept",
-      description:
-        "An idea for a short story: A disgraced samurai in a Neo-Tokyo setting who uses a digital blade to 'delete' rogue AI programs.",
-      type: "idea",
-      createdAt: Date.now().toString(),
-    },
+  // Load from localStorage
+  onMounted(() => {
+    if (import.meta.client && insights.value.length === 0) {
+      const stored = localStorage.getItem(STORAGE_KEY);
 
-    {
-      id: 4,
-      title: "Tanjiro Cosplay Supplies",
-      description:
-        "Need to buy: Green/black checkered fabric, EVA foam for the Nichirin sword, and burgundy hair dye.",
-      type: "note",
-      createdAt: (Date.now() + 44312000).toString(),
-    },
+      if (stored) {
+        insights.value = JSON.parse(stored);
+      }
+    }
+  });
 
-    {
-      id: 5,
-      title: "Magic System Overhaul",
-      description:
-        "What if the power system was based on 'Nen' but fueled by the user's memories instead of life energy? (High stakes/emotional weight).",
-      type: "idea",
-      createdAt: (Date.now() + 300000).toString(),
-    },
-  ]);
+  const saveInsight = () => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(insights.value));
+  };
 
-  return { insights };
+  const addInsight = (insight: Omit<Insight, "id">) => {
+    insights.value.push({
+      id: uuid(),
+      ...insight,
+    });
+
+    saveInsight();
+  };
+
+  const deleteInsight = (id: string) => {
+    recentlyDeleted.value = insights.value.find(
+      (insight) => insight.id === id
+    ) as Insight;
+
+    if (!recentlyDeleted.value) return;
+
+    insights.value = insights.value.filter((insight) => insight.id !== id);
+
+    saveInsight();
+
+    setTimeout(() => {
+      recentlyDeleted.value = null;
+    }, 5000);
+  };
+
+  const undoDelete = () => {
+    if (!recentlyDeleted.value) return null;
+
+    insights.value.unshift(recentlyDeleted.value);
+    recentlyDeleted.value = null;
+
+    saveInsight();
+  };
+
+  return { insights, recentlyDeleted, addInsight, deleteInsight, undoDelete };
 };

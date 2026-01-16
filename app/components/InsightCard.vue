@@ -27,9 +27,18 @@
       </div>
     </section>
 
-    <p class="text-secondary-foreground text-sm text-justify">
-      {{ description }}
-    </p>
+    <section class="flex flex-col items-start justify-between h-full gap-4">
+      <p class="text-secondary-foreground text-sm text-justify">
+        {{ description }}
+      </p>
+
+      <button
+        class="text-destructive w-fit text-sm font-semibold p-2 pl-0 rounded-md hover:bg-destructive/40 hover:pl-2 [transition:all_0.4s_ease] hover:[transition:all_0.4s_ease] cursor-pointer"
+        @click="deleteInsight(id)"
+      >
+        Delete
+      </button>
+    </section>
   </section>
 </template>
 
@@ -40,5 +49,7 @@ const props = defineProps<{
   insight: Insight;
 }>();
 
-const { type, title, description, createdAt } = props.insight;
+const { deleteInsight } = useInsights();
+
+const { id, type, title, description, createdAt } = props.insight;
 </script>
