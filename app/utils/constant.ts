@@ -11,3 +11,8 @@ export const NAVLINKS = [
   { id: "dashboard", to: "/", label: "Dashboard" },
   { id: "new", to: "/new", label: "New" },
 ];
+
+export const MENU_DROPDOWN = [
+  { id: "edit", label: "Edit" },
+  { id: "delete", label: "Delete" },
+];

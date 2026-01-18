@@ -6,7 +6,7 @@ export const useInsights = () => {
 
   const recentlyDeleted = useState<Insight | null>(
     "recentlyDeleted",
-    () => null
+    () => null,
   );
 
   // Load from localStorage
@@ -35,7 +35,7 @@ export const useInsights = () => {
 
   const deleteInsight = (id: string) => {
     recentlyDeleted.value = insights.value.find(
-      (insight) => insight.id === id
+      (insight) => insight.id === id,
     ) as Insight;
 
     if (!recentlyDeleted.value) return;

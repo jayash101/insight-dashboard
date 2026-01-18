@@ -32,12 +32,21 @@
         {{ description }}
       </p>
 
-      <button
-        class="text-destructive w-fit text-sm font-semibold p-2 pl-0 rounded-md hover:bg-destructive/40 hover:pl-2 [transition:all_0.4s_ease] hover:[transition:all_0.4s_ease] cursor-pointer"
-        @click="deleteInsight(id)"
-      >
-        Delete
-      </button>
+      <section class="flex items-center gap-2 font-semibold text-sm">
+        <button
+          class="text-destructive w-fit p-2 pl-0 rounded-md hover:bg-destructive/40 hover:pl-2 [transition:all_0.4s_ease] hover:[transition:all_0.4s_ease] cursor-pointer"
+          @click="deleteInsight(id)"
+        >
+          Delete
+        </button>
+
+        <NuxtLink
+          :to="`/insight/${id}`"
+          class="text-blue-500 w-fit hover:text-sky-300 [transition:all_0.25s_ease] hover:[transition:all_0.25s_ease] cursor-pointer"
+        >
+          View
+        </NuxtLink>
+      </section>
     </section>
   </section>
 </template>
